@@ -8,7 +8,6 @@ import org.json.JSONObject;
 
 public class CurrencyConverter {
 
-    // Replace with your own API key
     private static final String API_KEY = "YOUR_API_KEY";
     private static final String API_URL =
             "https://v6.exchangerate-api.com/v6/" + API_KEY + "/latest/";
@@ -37,10 +36,10 @@ public class CurrencyConverter {
             System.out.println("Error fetching exchange rates.");
         }
 
-        sc.close();
+      
     }
 
-    // Fetch exchange rate from API
+    
     private static double getExchangeRate(String base, String target) throws Exception {
         URL url = new URL(API_URL + base);
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -64,3 +63,4 @@ public class CurrencyConverter {
         return rates.getDouble(target);
     }
 }
+

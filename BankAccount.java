@@ -88,8 +88,7 @@ public class ATM {
         double amount = sc.nextDouble();
 
         if (account.deposit(amount)) {
-            System.out.println("Deposit successful!");
-        } else {
+            System.out.println("Deposit successful!"); } else {
             System.out.println("Invalid deposit amount.");
         }
     }
@@ -98,7 +97,7 @@ public class ATM {
         System.out.print("Enter amount to withdraw: ");
         double amount = sc.nextDouble();
 
-        if (account.withdraw(amount)) {
+if (account.withdraw(amount)) {
             System.out.println("Withdrawal successful!");
         } else {
             System.out.println("Insufficient balance or invalid amount.");
@@ -106,8 +105,9 @@ public class ATM {
     }
 
     public static void main(String[] args) {
-        BankAccount userAccount = new BankAccount(5000); // Initial balance
-        ATM atm = new ATM(userAccount);
+        BankAccount userAccount = new BankAccount(5000); 
+   ATM atm = new ATM(userAccount);
         atm.start();
     }
 }
+

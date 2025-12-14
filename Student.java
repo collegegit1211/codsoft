@@ -61,8 +61,8 @@ public class StudentManagementSystem {
             System.out.println("1. Add Student");
             System.out.println("2. Edit Student");
             System.out.println("3. Remove Student");
-            System.out.println("4. Search Student");
-            System.out.println("5. Display All Students");
+     System.out.println("4. Search Student");
+        System.out.println("5. Display All Students");
             System.out.println("6. Exit");
             System.out.print("Enter your choice: ");
 
@@ -84,8 +84,6 @@ public class StudentManagementSystem {
             }
         } while (choice != 6);
     }
-
-    // ADD STUDENT
     private void addStudent() {
         System.out.print("Enter roll number: ");
         int roll = sc.nextInt();
@@ -98,10 +96,8 @@ public class StudentManagementSystem {
 
         System.out.print("Enter name: ");
         String name = sc.nextLine();
-
         System.out.print("Enter grade: ");
         String grade = sc.nextLine();
-
         System.out.print("Enter age: ");
         int age = sc.nextInt();
 
@@ -113,8 +109,6 @@ public class StudentManagementSystem {
         students.add(new Student(name, roll, grade, age));
         System.out.println("Student added successfully!");
     }
-
-    // EDIT STUDENT
     private void editStudent() {
         System.out.print("Enter roll number to edit: ");
         int roll = sc.nextInt();
@@ -138,7 +132,7 @@ public class StudentManagementSystem {
         System.out.println("Student updated successfully!");
     }
 
-    // REMOVE STUDENT
+
     private void removeStudent() {
         System.out.print("Enter roll number to remove: ");
         int roll = sc.nextInt();
@@ -152,7 +146,6 @@ public class StudentManagementSystem {
         }
     }
 
-    // SEARCH STUDENT
     private void searchStudent() {
         System.out.print("Enter roll number to search: ");
         int roll = sc.nextInt();
@@ -161,7 +154,7 @@ public class StudentManagementSystem {
         System.out.println(s != null ? s : "Student not found.");
     }
 
-    // DISPLAY ALL
+
     private void displayStudents() {
         if (students.isEmpty()) {
             System.out.println("No students available.");
@@ -170,7 +163,7 @@ public class StudentManagementSystem {
         students.forEach(System.out::println);
     }
 
-    // FIND STUDENT
+
     private Student findStudent(int roll) {
         for (Student s : students) {
             if (s.getRollNumber() == roll)
@@ -179,7 +172,7 @@ public class StudentManagementSystem {
         return null;
     }
 
-    // FILE HANDLING
+    
     private void saveToFile() {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
             out.writeObject(students);
@@ -197,8 +190,9 @@ public class StudentManagementSystem {
         }
     }
 
-    // MAIN METHOD
+   
     public static void main(String[] args) {
         new StudentManagementSystem().start();
     }
 }
+
